@@ -1,4 +1,5 @@
 import SectionHeading from "@/components/SectionHeading";
+import AccountInfo from "@/components/user/AccountInfo";
 
 export default function Page() {
   return (
@@ -9,6 +10,7 @@ export default function Page() {
         description="予約状況やお気に入りの店舗を確認できます。"
       />
 
+      <AccountInfo />
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         <section className="rounded-lg border border-slate-200 bg-white p-6">
           <h3 className="text-lg font-semibold text-slate-950">次回の予約</h3>
