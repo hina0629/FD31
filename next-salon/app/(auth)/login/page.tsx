@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import SectionHeading from "@/components/SectionHeading"
 import ui from "@/components/UI"
 import { useAuth } from "@/contexts/AuthContext"
+import { getSafeRedirectPath } from "@/lib/redirect"
 
 export default function LoginPage() {
   const router = useRouter()
@@ -19,7 +20,9 @@ export default function LoginPage() {
 
     try {
       await signInWithGoogle()
-      router.push("/mypage")
+      // useSearchParams は Suspense が必要になるため、クリック時に URL から直接読む
+      const redirect = new URLSearchParams(window.location.search).get("redirect")
+      router.push(getSafeRedirectPath(redirect))
     } catch {
       setIsError(true)
       setIsPending(false)

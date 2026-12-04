@@ -8,6 +8,8 @@ import { notFound } from 'next/navigation';
 // BookingForm コンポーネントをインポート
 import BookingForm from '@/components/booking/BookingForm';
 
+import RequireAuth from '@/components/RequireAuth';
+
 // 予約可能な時間帯（モック。営業時間データができたら店舗ごとに差し替える）
 const TIME_SLOTS = ["10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"]
 // 今日から数えて予約可能な日数
@@ -37,20 +39,22 @@ export default async function BookingPage({ params }: BookingPageProps) {
     const [menus, staffs] = await Promise.all([getMenus(id), getStaffs(id)])
 
     return (
-        <div>
-            <SectionHeading
-                eyebrow="Booking"
-                title={`${shop.name} の予約`}
-                description="メニュー・スタッフ・日時を選んで予約します。"
-            />
+        <RequireAuth>
+            <div>
+                <SectionHeading
+                    eyebrow="Booking"
+                    title={`${shop.name} の予約`}
+                    description="メニュー・スタッフ・日時を選んで予約します。"
+                />
 
-            <BookingForm
-                shop={shop}
-                menus={menus}
-                staffs={staffs}
-                candidateDates={getCandidateDates()}
-                timeSlots={TIME_SLOTS}
-            />
-        </div>
+                <BookingForm
+                    shop={shop}
+                    menus={menus}
+                    staffs={staffs}
+                    candidateDates={getCandidateDates()}
+                    timeSlots={TIME_SLOTS}
+                />
+            </div>
+        </RequireAuth>
     )
 }
